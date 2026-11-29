@@ -1,10 +1,10 @@
 import { CanDeactivateFn, Routes } from '@angular/router';
 
-import type NewTicket from './new-ticket/new-ticket';
+import type TicketNew from './ticket-new/ticket-new';
 
 // Functional guard: a plain function (inject() works inside). Real use case: do not lose a
 // half-filled wizard when the user clicks another link.
-const confirmLeaveWizard: CanDeactivateFn<NewTicket> = (wizard) =>
+const confirmLeaveWizard: CanDeactivateFn<TicketNew> = (wizard) =>
   !wizard.hasUnsavedChanges() || confirm('Discard the new ticket?');
 
 // ORDER MATTERS: the router uses "first match wins".
