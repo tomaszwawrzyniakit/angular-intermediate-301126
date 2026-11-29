@@ -2,7 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Ticket } from '../ticket';
-import { TicketStatusBadge } from './ticket-status-badge';
+import { TicketStatusBadge } from '../ticket-status-badge';
 
 /** One row of the ticket list. Presentational: data in via input(), user intent out via output(). */
 @Component({

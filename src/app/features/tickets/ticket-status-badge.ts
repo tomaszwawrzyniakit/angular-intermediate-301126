@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 
-import { TicketStatus } from '../ticket';
+import { TicketStatus } from './ticket';
 
 const LOOK: Record<TicketStatus, { label: string; css: string; icon: string }> = {
   new: { label: 'New', css: 'text-bg-info', icon: 'bi-stars' },
