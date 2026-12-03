@@ -1,9 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, ErrorHandler, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideSignalFormsConfig } from '@angular/forms/signals';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 
+import { AppErrorHandler } from './app-error-handler';
 import { routes } from './app.routes';
 
 // Zoneless change detection is the default since Angular v21:
@@ -12,6 +13,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    { provide: ErrorHandler, useClass: AppErrorHandler },
     // Route params, query params and route data are bound to component inputs.
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(), // fetch-based by default

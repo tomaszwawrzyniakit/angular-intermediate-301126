@@ -2,10 +2,10 @@ import { httpResource } from '@angular/common/http';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { AssigneePicker } from './assignee-picker';
-import { Ticket } from './ticket';
-import { TicketApi } from './ticket-api';
-import { TicketStatusBadge } from './ticket-status-badge';
+import { AssigneePicker } from '../assignee-picker';
+import { Ticket } from '../ticket';
+import { TicketApi } from '../ticket-api';
+import { TicketStatusBadge } from '../ticket-status-badge';
 
 @Component({
   selector: 'app-ticket-detail',

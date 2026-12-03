@@ -3,11 +3,12 @@ import { Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Ticket } from '../tickets/ticket';
+import { IncidentInsightsPanel } from './incident-insights-panel';
 import { StatusChart } from './status-chart';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, StatusChart],
+  imports: [RouterLink, StatusChart, IncidentInsightsPanel],
   template: `
     <h1 class="h3 mb-4">Operations overview</h1>
 
@@ -51,12 +52,6 @@ import { StatusChart } from './status-chart';
         <div class="card h-100">
           <div class="card-header">Tickets by status</div>
           <div class="card-body">
-            <!--
-              @defer: StatusChart goes into its own lazy JS chunk (see DevTools → Network).
-              on viewport  – load when the block scrolls into view
-              hydrate on viewport – with SSR the chart HTML is rendered on the server,
-                                    but its JS is downloaded and hydrated only when visible
-            -->
             @defer (on viewport; hydrate on viewport) {
               <app-status-chart [tickets]="tickets.value()" />
             } @placeholder (minimum 300ms) {
@@ -75,18 +70,44 @@ import { StatusChart } from './status-chart';
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Other @defer triggers, for reference:
-         @defer (on interaction(button))  – e.g. a "Show history" panel
-         @defer (on hover; prefetch on idle)  – download early, render later
-         @defer (when showAdvanced())  – any signal/boolean condition
-         GOTCHAS:
-         - Only STANDALONE dependencies used ONLY inside the block are split out. If StatusChart
-           were also used elsewhere in this file (or referenced in TS), it would be bundled eagerly.
-         - On the server a @defer block renders its @placeholder – unless it has a hydrate trigger
-           (incremental hydration), then the main content is rendered and hydrated later.
-         - "on viewport" needs a single root element in @placeholder (it observes that element). -->
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-lightning-charge text-warning"></i>
+            On-call incident brief
+            <span class="badge text-bg-secondary ms-auto">Lazy demo</span>
+          </div>
+          <div class="card-body">
+            @defer (on hover; prefetch on idle) {
+              <app-incident-insights-panel [tickets]="tickets.value()" />
+            } @placeholder {
+              <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                <div>
+                  <div class="fw-semibold">Need a quick handover?</div>
+                  <div class="small text-body-secondary">
+                    Load the incident desk only when you open it.
+                  </div>
+                </div>
+                <button class="btn btn-outline-primary ms-sm-auto" type="button">
+                  <i class="bi bi-arrow-down-circle"></i> Open incident desk
+                </button>
+              </div>
+            } @loading (after 10ms; minimum 2000ms) {
+              <div class="d-flex align-items-center gap-2 text-body-secondary">
+                <span class="spinner-border spinner-border-sm" role="status"></span>
+                Preparing the incident desk…
+              </div>
+            } @error {
+              <div class="alert alert-warning mb-0" role="alert">
+                <i class="bi bi-exclamation-circle"></i>
+                The incident desk could not be loaded. Refresh the page to try again.
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
   `,
 })
 export default class Dashboard {
